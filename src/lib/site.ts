@@ -135,6 +135,11 @@ export const services: Service[] = [
       "Fondspolicen & ETF-Rente",
       "Berufsunfähigkeit",
     ],
+    weiter: {
+      text: "Ab 2027 löst ein gefördertes Depot die Riester-Rente ab. Wie viel Zulage Ihnen zusteht und was mit Ihrem alten Vertrag passiert, steht auf unserer Seite zum",
+      link: "Altersvorsorgedepot",
+      href: "/altersvorsorgedepot",
+    },
   },
   {
     slug: "kfz",
