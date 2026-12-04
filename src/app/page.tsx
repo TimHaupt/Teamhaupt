@@ -40,6 +40,7 @@ import {
   team,
   testimonials,
 } from "@/lib/site";
+import { MAX_GRUNDZULAGE, euro } from "@/app/altersvorsorgedepot/foerderung";
 
 const icons = {
   Home,
@@ -259,6 +260,29 @@ export default function HomePage() {
             );
           })}
         </div>
+
+        {/* Hinweis aufs Altersvorsorgedepot – interner Link mit Suchbegriff im
+            Linktext stärkt die Landingpage. Nach der Startphase 2027 prüfen,
+            ob er noch „neu“ ist. */}
+        <Link
+          href="/altersvorsorgedepot"
+          className="group mt-6 flex flex-col gap-4 rounded-lg border border-border bg-muted px-7 py-6 transition-colors hover:border-brand sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+        >
+          <div>
+            <p className="eyebrow text-brand-text">Neu ab 1. Januar 2027</p>
+            <p className="mt-2 text-[16px] leading-snug text-foreground">
+              Das Altersvorsorgedepot löst die Riester-Rente ab – mit bis zu{" "}
+              {euro(MAX_GRUNDZULAGE)} Zulage im Jahr und mehr für jedes Kind.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-brand-text">
+            Altersvorsorgedepot: Zulagen berechnen
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              strokeWidth={1.8}
+            />
+          </span>
+        </Link>
       </Section>
 
       {/* ── Unterschied ────────────────────────────────── */}
