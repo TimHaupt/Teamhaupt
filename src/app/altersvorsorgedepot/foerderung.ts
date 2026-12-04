@@ -13,6 +13,24 @@
  */
 
 export const STAND = "Dezember 2026";
+/** Letzte fachliche Prüfung der Seite – für Byline und strukturierte Daten. */
+export const STAND_ISO = "2026-12-04";
+export const STAND_LANG = "4. Dezember 2026";
+
+/** Belege, auf der Seite verlinkt und in den strukturierten Daten als citation. */
+export const QUELLEN = [
+  {
+    name: "Bundesfinanzministerium: FAQ zur Reform der privaten Altersvorsorge (Stand 25.11.2026)",
+    url: "https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html",
+  },
+  {
+    name: "Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 vom 29.05.2026",
+    url: "https://www.recht.bund.de/bgbl/1/2026/156/VO.html",
+  },
+] as const;
+
+/** Höchstbetrag, der insgesamt eingezahlt werden darf (gefördert: FOERDERHOECHSTBEITRAG). */
+export const EINZAHLUNG_MAX = 6840;
 
 /** Förderfähiger Eigenbeitrag pro Jahr. */
 export const MINDESTBEITRAG = 120;

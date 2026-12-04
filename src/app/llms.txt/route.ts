@@ -8,6 +8,17 @@ import {
   stats,
   team,
 } from "@/lib/site";
+import {
+  EINZAHLUNG_MAX,
+  FOERDERHOECHSTBEITRAG,
+  KINDERZULAGE,
+  MAX_GRUNDZULAGE,
+  MINDESTBEITRAG,
+  QUELLEN,
+  STAND_LANG,
+  STARTBONUS,
+  euro,
+} from "@/app/altersvorsorgedepot/foerderung";
 
 /**
  * /llms.txt – kompakte, maschinenlesbare Zusammenfassung der Agentur.
@@ -62,6 +73,20 @@ export function GET() {
     "  gebucht werden (Terminseiten unter admiral.tim-haupt.de/termin).",
     "- Mira ist eine digitale KI-Assistentin, kein Mensch.",
     "",
+    "## Altersvorsorgedepot (ab 2027)",
+    "",
+    `Beratung und Förder-Check: ${BASE}/altersvorsorgedepot (Stand ${STAND_LANG})`,
+    "",
+    "- Staatlich geförderte private Altersvorsorge ab 1. Januar 2027, Nachfolger der Riester-Rente für neue Verträge.",
+    `- Grundzulage: 50 % auf die ersten 360 € Eigenbeitrag, 25 % bis ${euro(FOERDERHOECHSTBEITRAG)}, höchstens ${euro(MAX_GRUNDZULAGE)} im Jahr.`,
+    `- Kinderzulage: bis ${euro(KINDERZULAGE.hoechstens)} je kindergeldberechtigtem Kind und Jahr.`,
+    `- Startbonus: einmalig ${euro(STARTBONUS.betrag)} bei Abschluss vor dem ${STARTBONUS.unterAlter}. Geburtstag.`,
+    `- Gefördert ab ${euro(MINDESTBEITRAG)} im Jahr, einzahlbar bis ${euro(EINZAHLUNG_MAX)}.`,
+    "- Neu förderberechtigt: Selbstständige und Pflichtmitglieder berufsständischer Versorgungswerke.",
+    "- Auszahlung ab 65 (spätestens 70), als Rente oder Auszahlplan bis mindestens 85.",
+    "- Angebot der Agentur: Ampega-Depot mit Online-Abschluss, HDI mit 100 % Garantie, HDI ohne Garantie; kostenloser Riester-Check.",
+    ...QUELLEN.map((q) => `- Quelle: ${q.name} – ${q.url}`),
+    "",
     "## Häufige Fragen",
     "",
     ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
@@ -73,6 +98,7 @@ export function GET() {
     `- [Für Heilberufe: Ärzte, Praxen, Therapeuten](${BASE}/heilberufe)`,
     `- [Cybersecurity: Cyberversicherung für Unternehmen](${BASE}/cybersecurity)`,
     `- [Kfz-Versicherung: Wechsel, Beitrag, Angebot anfordern](${BASE}/kfz-versicherung)`,
+    `- [Altersvorsorgedepot 2027: Zulagen, Riester-Wechsel, Förder-Check](${BASE}/altersvorsorgedepot)`,
     `- [Über uns und Team](${BASE}/ueber-uns)`,
     `- [Kontakt, Terminbuchung, Schadenmeldung](${BASE}/kontakt)`,
     "",

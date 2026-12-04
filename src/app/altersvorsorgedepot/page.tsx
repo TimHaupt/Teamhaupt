@@ -6,22 +6,29 @@ import { Section } from "@/components/site/section";
 import { CtaSection } from "@/components/site/cta-section";
 import { JsonLd } from "@/components/site/json-ld";
 import { ProvenExpertBadge } from "@/components/site/proven-expert";
-import { breadcrumbSchema, faqListSchema, graph, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqListSchema, graph, ids, serviceSchema } from "@/lib/schema";
 import { member, site } from "@/lib/site";
 import { Foerderrechner } from "./foerderrechner";
 import {
   FOERDERHOECHSTBEITRAG,
   KINDERZULAGE,
   MAX_GRUNDZULAGE,
+  EINZAHLUNG_MAX,
   MINDESTBEITRAG,
+  QUELLEN,
   STAND,
+  STAND_ISO,
+  STAND_LANG,
   STARTBONUS,
   euro,
+  grundzulage,
 } from "./foerderung";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Altersvorsorgedepot 2027 in Erfurt",
-  description: `Das neue Altersvorsorgedepot: bis zu ${euro(MAX_GRUNDZULAGE)} Zulage im Jahr, plus Kinderzulage. Zulagen berechnen, Förder-Check anfordern oder Beratungstermin in Erfurt buchen.`,
+  // ~55 Zeichen: Suchbegriff vorn, Ort hinten – ohne Marken-Zusatz, sonst schneidet Google ab.
+  title: "Altersvorsorgedepot 2027: Zulagen & Beratung in Erfurt",
+  absoluteTitle: true,
+  description: `Altersvorsorgedepot ab 2027: bis ${euro(MAX_GRUNDZULAGE)} Grundzulage, ${euro(KINDERZULAGE.hoechstens)} je Kind, ${euro(STARTBONUS.betrag)} Startbonus. Zulagen berechnen, Riester prüfen lassen – Beratung in Erfurt.`,
   path: "/altersvorsorgedepot",
 });
 
@@ -233,10 +240,35 @@ const service = [
   "Vor der Rente: Anlage rechtzeitig umschichten statt in Panik verkaufen",
 ];
 
+/** Faktentabelle „Auf einen Blick“ – Zahlen aus foerderung.ts, Rest laut BMF-FAQ 25.11.2026. */
+const eckdaten = [
+  { thema: "Start", wert: "Neue Verträge ab 1. Januar 2027" },
+  {
+    thema: "Grundzulage",
+    wert: `50 % auf die ersten 360 € Eigenbeitrag, 25 % bis ${euro(FOERDERHOECHSTBEITRAG)} – höchstens ${euro(MAX_GRUNDZULAGE)} im Jahr`,
+  },
+  { thema: "Kinderzulage", wert: `1 € je Euro Eigenbeitrag, höchstens ${euro(KINDERZULAGE.hoechstens)} je Kind und Jahr` },
+  { thema: "Startbonus", wert: `Einmalig ${euro(STARTBONUS.betrag)} bei Abschluss vor dem ${STARTBONUS.unterAlter}. Geburtstag` },
+  {
+    thema: "Beiträge",
+    wert: `Gefördert ab ${euro(MINDESTBEITRAG)} bis ${euro(FOERDERHOECHSTBEITRAG)} im Jahr, einzahlbar bis ${euro(EINZAHLUNG_MAX)}`,
+  },
+  { thema: "Garantie", wert: "Wählbar: keine, 80 % oder 100 % der eingezahlten Beiträge" },
+  { thema: "Kosten", wert: "Standarddepot höchstens 1 % im Jahr, sonst kein gesetzlicher Deckel" },
+  { thema: "Auszahlung", wert: "Ab 65, spätestens mit 70 – lebenslange Rente oder Auszahlplan bis mindestens 85, bis 30 % auf einmal" },
+  { thema: "Steuern", wert: "Beiträge steuerlich begünstigt, Auszahlungen werden versteuert" },
+  { thema: "Anbieterwechsel", wert: "Nach 5 Jahren kostenfrei, neuer Anbieter höchstens 150 €" },
+  { thema: "Riester", wert: "Bestehende Verträge laufen weiter, Neuabschluss nur bis 31. Dezember 2026" },
+];
+
 const faqs = [
   {
+    q: "Was ist das Altersvorsorgedepot?",
+    a: `Die neue staatlich geförderte private Altersvorsorge ab 2027 und der Nachfolger der Riester-Rente für neue Verträge. Sie sparen in Fonds, ETFs oder Staatsanleihen, mit oder ohne Garantie, und bekommen Zulagen vom Staat: bis zu ${euro(MAX_GRUNDZULAGE)} Grundzulage im Jahr, bis zu ${euro(KINDERZULAGE.hoechstens)} je Kind und einmalig ${euro(STARTBONUS.betrag)} für Sparer unter ${STARTBONUS.unterAlter}.`,
+  },
+  {
     q: "Ab wann gibt es das Altersvorsorgedepot?",
-    a: "Das Gesetz ist beschlossen und in Kraft, die neuen geförderten Verträge gibt es ab dem 1. Januar 2027. Neue Riester-Verträge lassen sich nur noch bis zum 31. Dezember 2026 abschließen. Das staatliche Standarddepot ohne Anbieter folgt laut Bundesfinanzministerium erst später im Jahr 2027.",
+    a: "Das Gesetz ist beschlossen und in Kraft, die neuen geförderten Verträge gibt es ab dem 1. Januar 2027. Neue Riester-Verträge lassen sich nur noch bis zum 31. Dezember 2026 abschließen. Ein staatlich organisiertes Standarddepot ist gesetzlich vorgesehen, startet laut Bundesfinanzministerium aber erst nach dem 1. Januar 2027.",
   },
   {
     q: "Wie viel Zulage bekomme ich?",
@@ -247,8 +279,20 @@ const faqs = [
     a: `Gefördert wird ab ${euro(MINDESTBEITRAG)} Eigenbeitrag im Jahr, also 10 € im Monat. Die volle Grundzulage gibt es bei ${euro(FOERDERHOECHSTBEITRAG)} im Jahr (150 € im Monat). Einzahlen dürfen Sie bis zu 6.840 € im Jahr, gefördert werden davon ${euro(FOERDERHOECHSTBEITRAG)}.`,
   },
   {
-    q: "Wer bekommt die Förderung?",
+    q: "Wer bekommt die Förderung – auch Selbstständige?",
     a: "Wie bisher alle, die in der gesetzlichen Rentenversicherung pflichtversichert sind, Beamte und – über den Partner – viele Ehegatten. Neu dazu kommen Selbstständige mit Gewinneinkünften oder freiberuflichen Einkünften, die eine Steuererklärung abgeben, und Pflichtmitglieder berufsständischer Versorgungswerke. Ob Sie dazugehören, klären wir im Gespräch.",
+  },
+  {
+    q: "Lohnt sich das Altersvorsorgedepot?",
+    a: `Für viele ja. Am meisten bringt es Familien, Berufseinsteigern und allen, die kleine Beiträge sparen: Auf 30 € im Monat gibt es zum Beispiel ${euro(grundzulage(360))} Grundzulage im Jahr, also die Hälfte obendrauf – mit Kindern deutlich mehr. Bei höherem Einkommen kommt oft ein Steuervorteil hinzu. Dagegen stehen die Bindung bis zur Rente und die Kosten des Anbieters. Ob es sich für Sie rechnet, prüfen wir im Förder-Check.`,
+  },
+  {
+    q: "Altersvorsorgedepot oder eigener ETF-Sparplan?",
+    a: "Der eigene ETF-Sparplan ist flexibel: Sie kommen jederzeit an Ihr Geld, Gewinne werden über die Abgeltungsteuer besteuert. Das Altersvorsorgedepot bringt dafür Zulagen und Steuervorteile, ist aber bis zur Rente gebunden und wird in der Auszahlung voll versteuert. Oft ist beides sinnvoll: das Depot bis zur vollen Förderung, darüber hinaus frei sparen.",
+  },
+  {
+    q: "Komme ich vor der Rente an mein Geld?",
+    a: "Nur eingeschränkt. Für eine selbst genutzte Wohnimmobilie können Sie das Guthaben entnehmen, auch zur Entschuldung. Lassen Sie es sich anders auszahlen, müssen Zulagen und Steuervorteile zurückgezahlt werden. Wer flexibel bleiben will, spart nur bis zur Förderhöchstgrenze im Depot.",
   },
   {
     q: "Was passiert mit meinem Riester-Vertrag?",
@@ -310,6 +354,25 @@ export default function AltersvorsorgedepotPage() {
             audience: "Arbeitnehmer, Beamte und Familien",
           }),
           faqListSchema(faqs),
+          {
+            "@type": "WebPage",
+            "@id": `${site.url}/altersvorsorgedepot#webseite`,
+            url: `${site.url}/altersvorsorgedepot`,
+            name: "Altersvorsorgedepot 2027: Zulagen & Beratung in Erfurt",
+            inLanguage: "de",
+            isPartOf: { "@id": ids.website },
+            datePublished: "2026-12-04",
+            dateModified: STAND_ISO,
+            author: { "@id": ids.owner },
+            publisher: { "@id": ids.agency },
+            about: [
+              { "@type": "Thing", name: "Altersvorsorgedepot" },
+              { "@type": "Thing", name: "Altersvorsorgereformgesetz" },
+              { "@type": "Thing", name: "Riester-Rente" },
+            ],
+            citation: QUELLEN.map((q) => ({ "@type": "CreativeWork", name: q.name, url: q.url })),
+            mainEntity: { "@id": `${site.url}/altersvorsorgedepot#service` },
+          },
         )}
       />
 
@@ -318,9 +381,14 @@ export default function AltersvorsorgedepotPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(61,122,58,0.28),transparent_60%)]" />
         <div className="relative mx-auto grid max-w-[1240px] gap-12 px-6 pb-16 pt-32 sm:pb-20 sm:pt-36 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:px-10">
           <div>
-            <p className="eyebrow text-brand-bright">Altersvorsorgedepot · ab 1. Januar 2027</p>
-            <h1 className="display mt-6 text-[clamp(2.1rem,4.6vw,3.5rem)] text-white">
-              Der Staat legt drauf. Wir sorgen dafür, dass nichts liegen bleibt.
+            {/* Suchbegriff gehört in die H1 – optisch bleibt er die kleine Zeile darüber. */}
+            <h1>
+              <span className="eyebrow block text-brand-bright">
+                Altersvorsorgedepot · ab 1. Januar 2027
+              </span>
+              <span className="display mt-6 block text-[clamp(2.1rem,4.6vw,3.5rem)] text-white">
+                Der Staat legt drauf. Wir sorgen dafür, dass nichts liegen bleibt.
+              </span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-[17px] leading-[1.75] text-white/65">
               Das neue Altersvorsorgedepot löst die Riester-Rente ab: bis zu{" "}
@@ -418,6 +486,70 @@ export default function AltersvorsorgedepotPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Auf einen Blick – Antwort zuerst, zitierfähig für Suche und KI-Assistenten */}
+      <section id="auf-einen-blick" className="scroll-mt-16 bg-background">
+        <div className="mx-auto grid max-w-[1240px] gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:px-10">
+          <div>
+            <p className="eyebrow">Auf einen Blick</p>
+            <h2 className="display mt-5 text-[clamp(1.65rem,2.9vw,2.35rem)] text-foreground">
+              Was ist das Altersvorsorgedepot?
+            </h2>
+            <p className="mt-5 text-[16.5px] leading-[1.75] text-foreground/85">
+              Das Altersvorsorgedepot ist die staatlich geförderte private
+              Altersvorsorge ab dem 1. Januar 2027 und ersetzt für neue Verträge
+              die Riester-Rente. Gespart wird in Fonds, ETFs oder Staatsanleihen,
+              eine Garantie ist wählbar, aber keine Pflicht. Der Staat zahlt bis
+              zu {euro(MAX_GRUNDZULAGE)} Grundzulage im Jahr, bis zu{" "}
+              {euro(KINDERZULAGE.hoechstens)} je Kind und einmalig{" "}
+              {euro(STARTBONUS.betrag)} Startbonus für alle unter{" "}
+              {STARTBONUS.unterAlter}. Ausgezahlt wird frühestens mit 65.
+            </p>
+            <p className="mt-5 text-[15px] leading-[1.75] text-muted-foreground">
+              Rechtsgrundlage ist das Altersvorsorgereformgesetz, verkündet am
+              29. Mai 2026. Alle Zahlen auf dieser Seite haben wir mit den
+              Angaben des Bundesfinanzministeriums abgeglichen.
+            </p>
+            <p className="mt-8 border-t border-border pt-5 text-[13.5px] leading-[1.7] text-muted-foreground">
+              Stand: <time dateTime={STAND_ISO}>{STAND_LANG}</time> · Fachlich
+              verantwortet von Tim Haupt, Inhaber der HDI Generalvertretung in
+              Erfurt
+            </p>
+            <ul className="mt-3 space-y-1.5 text-[13px] leading-snug">
+              {QUELLEN.map((q) => (
+                <li key={q.url}>
+                  <a
+                    href={q.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-text underline-offset-4 hover:underline"
+                  >
+                    {q.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="overflow-hidden rounded-lg border border-border">
+            <table className="w-full text-left text-[14.5px]">
+              <caption className="sr-only">
+                Die wichtigsten Regeln des Altersvorsorgedepots ab 2027
+              </caption>
+              <tbody className="divide-y divide-border">
+                {eckdaten.map((e) => (
+                  <tr key={e.thema} className="align-top">
+                    <th scope="row" className="w-[42%] bg-muted px-5 py-3.5 font-medium text-foreground">
+                      {e.thema}
+                    </th>
+                    <td className="px-5 py-3.5 leading-snug text-foreground/85">{e.wert}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
