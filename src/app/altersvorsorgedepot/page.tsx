@@ -21,7 +21,7 @@ import {
 
 export const metadata: Metadata = pageMetadata({
   title: "Altersvorsorgedepot 2027 in Erfurt",
-  description: `Das neue Altersvorsorgedepot: bis zu ${euro(MAX_GRUNDZULAGE)} Zulage im Jahr, plus Kinderzulage. Zulagen berechnen und Förder-Check bei Ihrem Berater in Erfurt vereinbaren.`,
+  description: `Das neue Altersvorsorgedepot: bis zu ${euro(MAX_GRUNDZULAGE)} Zulage im Jahr, plus Kinderzulage. Zulagen berechnen, Förder-Check anfordern oder Beratungstermin in Erfurt buchen.`,
   path: "/altersvorsorgedepot",
 });
 
@@ -31,9 +31,10 @@ export const metadata: Metadata = pageMetadata({
  * die Suche.
  *
  * Ziel der Seite (Tim, 12/2026): Termin buchen oder Daten über einen
- * Admiral-Funnel abfragen. Der Funnel existiert noch nicht → FUNNEL = null,
- * dann führen alle Buttons zum Termin. Sobald er steht, hier die Adresse
- * eintragen (mit utm wie auf der Kfz-Seite).
+ * Admiral-Funnel abfragen. Funnel „Altersvorsorgedepot 2027“ (Admiral ›
+ * Marketing › Funnels, seit 04.12.2026 aktiv, Leads an Lisa Lübke). Wird er
+ * deaktiviert, FUNNEL wieder auf null setzen – dann führen alle Buttons zum
+ * Termin statt auf eine Fehlerseite.
  *
  * Förderzahlen kommen ausschließlich aus ./foerderung.ts.
  *
@@ -42,7 +43,8 @@ export const metadata: Metadata = pageMetadata({
  * Produktnamen und Kosten nennt die Seite bewusst nicht, solange sie nicht
  * aus HDI-Unterlagen bestätigt sind.
  */
-const FUNNEL: string | null = null;
+const FUNNEL: string | null =
+  "https://admiral.tim-haupt.de/f/altersvorsorgedepot-2027?utm_source=website&utm_medium=avd-seite&utm_campaign=altersvorsorgedepot";
 
 /**
  * Online-Abschlussstrecke von Ampega. Solange null, führt der Button der
@@ -54,6 +56,8 @@ const AMPEGA_ONLINE: string | null = null;
 const berater = [member("Lisa Lübke"), member("Frederic Loll")];
 const TERMIN = berater[0].booking ?? "/kontakt#termin";
 const ANFRAGE = FUNNEL ?? TERMIN;
+/** Beschriftung aller Funnel-Knöpfe – der Funnel endet mit „Förder-Check anfordern“. */
+const FUNNEL_TEXT = "Förder-Check in 2 Minuten";
 
 const kennzahlen = [
   {
@@ -272,7 +276,7 @@ const faqs = [
   },
 ];
 
-function TerminButton({ hell = false, text = "Förder-Check vereinbaren" }) {
+function TerminButton({ hell = false, text = "Beratungstermin buchen" }) {
   return (
     <a
       href={TERMIN}
@@ -327,21 +331,32 @@ export default function AltersvorsorgedepotPage() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <TerminButton hell />
               <a
-                href="#rechner"
+                href={FUNNEL ?? "#rechner"}
                 className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-7 py-4 text-[14.5px] font-medium text-white transition-colors hover:border-white/60"
               >
-                Zulagen berechnen
+                {FUNNEL ? FUNNEL_TEXT : "Zulagen berechnen"}
               </a>
             </div>
-            {AMPEGA_ONLINE && (
-              <a
-                href={AMPEGA_ONLINE}
-                className="mt-5 inline-flex items-center gap-1.5 text-[14.5px] text-white/70 underline-offset-4 hover:text-white hover:underline"
-              >
-                Lieber gleich online abschließen
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-              </a>
-            )}
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              {FUNNEL && (
+                <a
+                  href="#rechner"
+                  className="inline-flex items-center gap-1.5 text-[14.5px] text-white/70 underline-offset-4 hover:text-white hover:underline"
+                >
+                  Erst selbst rechnen: zum Zulagenrechner
+                  <ArrowRight className="h-3.5 w-3.5 rotate-90" strokeWidth={1.8} />
+                </a>
+              )}
+              {AMPEGA_ONLINE && (
+                <a
+                  href={AMPEGA_ONLINE}
+                  className="inline-flex items-center gap-1.5 text-[14.5px] text-white/70 underline-offset-4 hover:text-white hover:underline"
+                >
+                  Lieber gleich online abschließen
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </a>
+              )}
+            </div>
             <div className="mt-9">
               <ProvenExpertBadge tone="dark" />
             </div>
@@ -435,7 +450,7 @@ export default function AltersvorsorgedepotPage() {
         lead="Schieben Sie den Beitrag, den Sie sich vorstellen können. Gerechnet werden nur die staatlichen Zulagen – ohne Renditeversprechen."
       >
         <div className="mt-10">
-          <Foerderrechner terminHref={TERMIN} funnelHref={FUNNEL} />
+          <Foerderrechner terminHref={TERMIN} funnelHref={FUNNEL} funnelText={FUNNEL_TEXT} />
         </div>
         <p className="mt-6 max-w-[52rem] text-[12.5px] leading-[1.7] text-muted-foreground">
           Vereinfachte Berechnung nach den Förderregeln für Verträge ab 2027
@@ -658,7 +673,7 @@ export default function AltersvorsorgedepotPage() {
           className="inline-flex items-center gap-2.5 rounded-md border border-white/40 px-7 py-4 text-[14.5px] font-medium text-white tabular-nums transition-colors hover:border-white"
         >
           {FUNNEL ? (
-            "Angebot anfordern"
+            FUNNEL_TEXT
           ) : (
             <>
               <Phone className="h-4 w-4" strokeWidth={1.8} />

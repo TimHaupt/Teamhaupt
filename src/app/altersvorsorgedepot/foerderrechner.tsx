@@ -19,10 +19,12 @@ import {
 export function Foerderrechner({
   terminHref,
   funnelHref,
+  funnelText,
 }: {
   terminHref: string;
-  /** Solange es den Admiral-Funnel noch nicht gibt: null → nur Termin. */
+  /** Ohne aktiven Admiral-Funnel: null → nur Termin. */
   funnelHref: string | null;
+  funnelText: string;
 }) {
   const [monat, setMonat] = useState(100);
   const [kinder, setKinder] = useState(0);
@@ -191,7 +193,7 @@ export function Foerderrechner({
             href={terminHref}
             className="group inline-flex items-center justify-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-[14.5px] font-medium text-brand-ink transition-colors hover:bg-white/90"
           >
-            Förder-Check vereinbaren
+            Beratungstermin buchen
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.8} />
           </a>
           {funnelHref && (
@@ -199,7 +201,7 @@ export function Foerderrechner({
               href={funnelHref}
               className="inline-flex items-center justify-center gap-2.5 rounded-md border border-white/25 px-6 py-3.5 text-[14.5px] font-medium text-white transition-colors hover:border-white/60"
             >
-              Angebot anfordern
+              {funnelText}
             </a>
           )}
         </div>
