@@ -219,7 +219,7 @@ body::before {
   }
 }
 
-/* Kfz-Laufband (saisonal, siehe components/site/kfz-laufband.tsx):
+/* Saisonales Laufband (components/site/weihnachts-laufband.tsx):
    Die Spur enthaelt den Text zweimal; -50 % ist genau eine Haelfte. */
 @keyframes laufband {
   from {

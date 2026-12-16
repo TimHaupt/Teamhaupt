@@ -18,6 +18,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Hero } from "@/components/site/hero";
+import { Weihnachtsgruss } from "@/components/site/weihnachtsgruss";
 import { Section } from "@/components/site/section";
 import { CtaSection } from "@/components/site/cta-section";
 import { JsonLd } from "@/components/site/json-ld";
@@ -64,6 +65,7 @@ export default function HomePage() {
           und fuer Zitate durch KI-Assistenten. */}
       <JsonLd data={graph(faqSchema())} />
       <Hero />
+      <Weihnachtsgruss />
 
       {/* ── Selfservice ────────────────────────────────── */}
       <section className="border-b border-border bg-background">

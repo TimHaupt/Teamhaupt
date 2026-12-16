@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { cn } from "@/components/lib/utils";
 import { nav, site } from "@/lib/site";
-import { KfzLaufband } from "@/components/site/kfz-laufband";
+import { WeihnachtsLaufband } from "@/components/site/weihnachts-laufband";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -59,7 +59,7 @@ export function SiteHeader() {
       )}
     >
       {/* Saisonales Laufband – nicht auf der Weiterleitungsseite des Funnels. */}
-      {pathname !== "/kfz-angebot" && <KfzLaufband eingeklappt={scrolled || open} />}
+      {pathname !== "/kfz-angebot" && <WeihnachtsLaufband eingeklappt={scrolled || open} />}
 
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-8 px-6 lg:px-10">
         {/* Wortmarke */}
