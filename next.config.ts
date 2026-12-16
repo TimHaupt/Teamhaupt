@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
         destination: "/kfz-versicherung",
         permanent: true,
       },
+      // Ratgeberartikel der alten Seite, lief im 11/2026 auf 404.
+      {
+        source: "/die-kuendigung-der-autoversicherung",
+        destination: "/kfz-versicherung",
+        permanent: true,
+      },
       {
         source: "/hdi-privatschutz",
         destination: "/leistungen#privat",
@@ -70,6 +76,15 @@ const nextConfig: NextConfig = {
       { source: "/kundenbewertungen", destination: "/", permanent: true },
       { source: "/dankesseite", destination: "/", permanent: true },
       { source: "/test", destination: "/", permanent: true },
+
+      // Die Linkseite liegt in Admiral (kundenserviceUrl in src/lib/site.ts).
+      // /links lief im 11/2026 auf 404. Nicht permanent, falls die Seite
+      // in Admiral einmal umzieht.
+      {
+        source: "/links",
+        destination: "https://admiral.tim-haupt.de/links",
+        permanent: false,
+      },
 
       // Blog-Reste des WordPress-Themes (Demo-Inhalte) pauschal zur Startseite
       { source: "/campaign/:slug*", destination: "/", permanent: true },

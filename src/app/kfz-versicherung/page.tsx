@@ -19,12 +19,11 @@ import {
   serviceSchema,
 } from "@/lib/schema";
 import { schadenMelden, schadenmanagerin, site } from "@/lib/site";
-import { Countdown } from "./countdown";
 
 export const metadata: Metadata = pageMetadata({
   title: "Kfz-Versicherung in Erfurt",
   description:
-    "Beitragsrechnung hochladen, wir rechnen gegen: Kfz-Versicherung mit festem Ansprechpartner in Erfurt. Kostenlos, unverbindlich, Wechsel bis 30.11.",
+    "Beitragsrechnung hochladen, wir rechnen gegen: Kfz-Versicherung mit festem Ansprechpartner in Erfurt. Kostenlos und unverbindlich.",
   path: "/kfz-versicherung",
 });
 
@@ -163,7 +162,7 @@ const kfzFaqs = [
   },
   {
     q: "Wer kündigt meinen alten Vertrag?",
-    a: "Die Kündigung schicken Sie an Ihren bisherigen Versicherer – rechtzeitig, damit sie bis zum 30.11. dort ist. Wenn Sie unsicher sind, wie das aussehen muss, helfen wir Ihnen dabei.",
+    a: "Die Kündigung schicken Sie an Ihren bisherigen Versicherer – rechtzeitig, damit sie vor Ablauf der Frist dort ist. Wenn Sie unsicher sind, wie das aussehen muss, helfen wir Ihnen dabei.",
   },
 ];
 
@@ -238,11 +237,10 @@ export default function KfzVersicherungPage() {
           </div>
 
           <div className="rounded-xl border border-white/12 bg-white/[0.04] p-7 backdrop-blur sm:p-8">
-            <p className="eyebrow text-white/50">Stichtag für Verträge zum 1.1.</p>
-            <p className="display mt-3 text-[clamp(2.6rem,5vw,3.6rem)] leading-none text-white tabular-nums">
-              30.11.
+            <p className="eyebrow text-white/50">Ihr Beitrags-Check</p>
+            <p className="display mt-3 text-[clamp(1.6rem,2.8vw,2.1rem)] leading-tight text-white">
+              Drei Schritte, eine ehrliche Antwort.
             </p>
-            <Countdown />
             <ul className="mt-7 space-y-4 border-t border-white/12 pt-7">
               {heroSchritte.map((s) => (
                 <li key={s} className="flex items-start gap-3 text-[15px] leading-snug text-white/80">

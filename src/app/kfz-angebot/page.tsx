@@ -5,7 +5,7 @@ import { Weiter } from "./weiter";
 export const metadata: Metadata = pageMetadata({
   title: "Ihr persönliches Kfz-Angebot",
   description:
-    "Fahrzeugschein fotografieren oder Daten eingeben – in wenigen Minuten erledigt. Wir melden uns mit Ihrem Angebot. Wechselstichtag ist der 30.11.",
+    "Fahrzeugschein fotografieren oder Daten eingeben – in wenigen Minuten erledigt. Wir melden uns mit Ihrem Angebot.",
   path: "/kfz-angebot",
   noindex: true,
 });
