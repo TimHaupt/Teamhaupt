@@ -30,35 +30,33 @@ export function Hero() {
     );
 
   return (
-    <section className="relative isolate overflow-hidden bg-brand-ink">
-      {/* Teamfoto: rechts angeschnitten, nach links in die Fläche verlaufend */}
+    <section className="relative isolate overflow-hidden bg-brand-ink [--foto:min(67vw,26rem)]">
+      {/* Teamfoto: immer das GANZE Gruppenfoto (2000 x 1342), damit niemand
+          abgeschnitten wird – Lisa steht ganz links, Amanuel ganz rechts. Die
+          Raender laufen per Maske in die dunkle Flaeche aus.
+          Mobil: eigenes Band ueber dem Text (Hoehe = --foto, dieselbe Variable
+          schiebt unten den Text darunter). Ab lg: rechts neben dem Text, die
+          Breite ist so gewaehlt, dass Lisas Gesicht neben der Textspalte liegt. */}
       <div className="pointer-events-none absolute inset-0">
-        {/* Mobil nur das obere Drittel bis zur Haelfte: weniger Zoom, damit
-            neben Tim noch Amanuels Schulter ins Bild passt; unten weich
-            ausgeblendet. */}
-        <div className="absolute right-0 top-0 h-[60%] w-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)] lg:inset-y-0 lg:h-auto lg:w-[64%] lg:[mask-image:none]">
+        <div className="absolute inset-x-0 top-[5.5rem] h-[var(--foto)] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_70%,transparent)] lg:left-auto lg:right-0 lg:top-28 lg:aspect-[2000/1342] lg:h-auto lg:w-[60vw] lg:[mask-image:linear-gradient(to_right,transparent,black_16%),linear-gradient(to_bottom,transparent,black_16%,black_68%,transparent)] xl:top-24 xl:w-[55vw]">
           <Image
             src="/img/team-buero-2026.jpg"
             alt=""
             aria-hidden
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 64vw"
+            sizes="(max-width: 1023px) 100vw, 60vw"
             // Gruppenfoto im hellen Buero (2026): leicht abgedunkelt, damit es in
             // den dunklen Hero passt; das alte team-dunkel.jpg bleibt als Rueckfall.
-            className="object-cover object-[64%_center] opacity-60 brightness-[0.8] lg:object-[100%_20%] lg:opacity-85"
+            className="object-cover object-[50%_30%] opacity-85 brightness-[0.85]"
           />
         </div>
-        {/* Verlauf: deckt die Textspalte ab, gibt die Gesichter rechts frei.
-            Die Stopps sind auf die Textbreite (38rem) abgestimmt – wird sie
-            geaendert, muessen sie mitwandern. */}
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--brand-ink)_0%,var(--brand-ink)_34%,rgba(13,20,16,0.86)_46%,rgba(13,20,16,0.42)_62%,rgba(13,20,16,0.08)_82%,rgba(13,20,16,0)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,var(--brand-ink),transparent)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_16%_30%,rgba(104,160,64,0.15),transparent_52%)]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1240px] px-6 pb-16 pt-32 sm:pb-20 sm:pt-36 lg:px-10 lg:pb-24 lg:pt-36">
-        <div className="max-w-[38rem]">
+      <div className="relative mx-auto max-w-[1240px] px-6 pb-16 pt-[calc(var(--foto)+6.5rem)] sm:pb-20 lg:px-10 lg:pb-24 lg:pt-36">
+        <div className="max-w-[38rem] lg:max-w-[24rem] xl:max-w-[35rem]">
           <p className={cn("eyebrow text-brand-bright", rise("delay-0"))}>
             HDI Generalvertretung · Erfurt
           </p>
@@ -103,7 +101,7 @@ export function Hero() {
           <div className={cn("mt-10 flex flex-wrap items-center gap-3", rise("delay-300"))}>
             <Link
               href="/kontakt#termin"
-              className="group inline-flex items-center gap-2.5 rounded-md bg-white px-7 py-4 text-[14.5px] font-medium text-brand-ink transition-colors hover:bg-white/90"
+              className="group inline-flex items-center gap-2.5 rounded-md bg-white px-7 py-4 xl:px-6 text-[14.5px] font-medium text-brand-ink transition-colors hover:bg-white/90"
             >
               Termin vereinbaren
               <ArrowRight
@@ -113,7 +111,7 @@ export function Hero() {
             </Link>
             <a
               href={site.phoneHref}
-              className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-7 py-4 text-[14.5px] font-medium text-white tabular-nums transition-colors hover:border-white/60"
+              className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-7 py-4 xl:px-6 text-[14.5px] font-medium text-white tabular-nums transition-colors hover:border-white/60"
             >
               <Phone className="h-4 w-4" strokeWidth={1.8} />
               {site.phone}
@@ -122,7 +120,7 @@ export function Hero() {
               href={site.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-7 py-4 text-[14.5px] font-medium text-white transition-colors hover:border-white/60"
+              className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-7 py-4 xl:px-6 text-[14.5px] font-medium text-white transition-colors hover:border-white/60"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.8} />
               WhatsApp
