@@ -90,7 +90,9 @@ const liste = (antwort, feld) =>
 async function main() {
   const tok = token();
   const { id, since, until } = zeitraum();
-  const p = { since, until };
+  // Ende als Zeitstempel: Mit blossem Datum enden die Aufschluesselungen
+  // schon am Anfang des letzten Tages, nur die Gesamtzahl reicht bis Monatsende.
+  const p = { since, until: `${until}T23:59:59.999Z` };
 
   const gesamt = await frage("visits/aggregate", { ...p, by: "month" }, tok);
   if (gesamt.fehlercode === "forbidden" || gesamt.fehlercode === "401") {
@@ -105,8 +107,21 @@ async function main() {
     frage("events/aggregate", { ...p, by: "eventName", limit: 10 }, tok),
   ]);
 
-  const summe = (gesamt.data || [])[0] || {};
+  // Abgelehnte Abrufe (z. B. Monat ausserhalb des 31-Tage-Fensters) muessen
+  // abbrechen, sonst landet ein Monat mit 0 Besuchern im Dashboard.
+  // Nur gesperrte Ereignisse sind auf dem Hobby-Plan normal.
   const eventsGesperrt = events.fehlercode === "payment_required";
+  const abrufe = { Gesamtzahl: gesamt, "Top-Seiten": seiten, Herkunft: herkunft, Geräte: geraete, Länder: laender };
+  if (!eventsGesperrt) abrufe.Ereignisse = events;
+  const abgelehnt = Object.entries(abrufe).filter(([, a]) => a.fehlercode);
+  if (abgelehnt.length) {
+    fehler(
+      `Vercel lehnt den Abruf für ${id} ab:\n` +
+        abgelehnt.map(([name, a]) => `  ${name}: ${a.fehlercode}${a.nachricht ? ` – ${a.nachricht}` : ""}`).join("\n"),
+    );
+  }
+
+  const summe = (gesamt.data || [])[0] || {};
 
   const traffic = {
     besucher: summe.visitors ?? 0,
