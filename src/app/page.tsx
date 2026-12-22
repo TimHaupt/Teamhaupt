@@ -337,23 +337,27 @@ export default function HomePage() {
                 Warteschleifen hat.
               </p>
               <p>
-                {schadenmanagerin.name} nimmt Ihren Fall auf, kennt Ihren Vertrag
-                und bleibt Ihre Ansprechpartnerin, bis alles geklärt ist. Sie
-                erreichen sie unter ihrer eigenen Durchwahl – nicht über die
-                Zentrale.
+                Normalerweise nimmt unsere Schadenmanagerin{" "}
+                {schadenmanagerin.name} Ihren Fall auf, kennt Ihren Vertrag und
+                bleibt Ihre Ansprechpartnerin, bis alles geklärt ist.
+              </p>
+              <p>
+                Aktuell ist sie in Elternzeit. Bis zu ihrer Rückkehr kümmert
+                sich Ihr Ansprechpartner im #TeamHaupt um Ihren Schaden –
+                erreichbar über unsere Zentrale.
               </p>
             </div>
 
             <div className="mt-9 flex flex-wrap gap-3">
               <a
-                href={schadenmanagerin.phoneHref}
+                href={site.phoneHref}
                 className="inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-[14px] font-medium text-brand-ink tabular-nums transition-colors hover:bg-white/90"
               >
                 <Phone className="h-4 w-4" strokeWidth={1.8} />
-                {schadenmanagerin.phone}
+                {site.phone}
               </a>
               <a
-                href={schadenmanagerin.emailHref}
+                href={site.emailHref}
                 className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3.5 text-[14px] font-medium text-white transition-colors hover:border-white/60"
               >
                 <Mail className="h-4 w-4" strokeWidth={1.8} />

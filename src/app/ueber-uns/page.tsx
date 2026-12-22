@@ -171,6 +171,11 @@ export default function UeberUnsPage() {
                     KI · kein Mensch
                   </span>
                 )}
+                {m.hinweis && (
+                  <span className="absolute bottom-3 left-3 rounded bg-brand-ink/85 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-white backdrop-blur">
+                    {m.hinweis}
+                  </span>
+                )}
               </div>
               <div className="flex flex-1 flex-col px-7 py-7">
                 <h3 className="text-[16.5px] font-medium text-foreground">
@@ -183,6 +188,11 @@ export default function UeberUnsPage() {
                   </p>
                 )}
                 <div className="mt-5 flex flex-col gap-1.5">
+                  {m.hinweis && (
+                    <p className="text-[13.5px] text-muted-foreground">
+                      {m.hinweis}
+                    </p>
+                  )}
                   {m.booking && (
                     <a
                       href={m.booking}

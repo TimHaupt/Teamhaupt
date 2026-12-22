@@ -61,14 +61,16 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   `${site.street}, ${site.zip} ${site.city}`,
 )}`;
 
-/** Persönliche Schadenmanagerin – Durchwahl abweichend von der Zentrale. */
+/**
+ * Persönliche Schadenmanagerin. Während ihrer Elternzeit (2027) laufen
+ * Schäden über den jeweiligen Ansprechpartner und die Zentrale; ihre
+ * Durchwahl ist auf die Zentrale umgeleitet. Bei ihrer Rückkehr die
+ * Texte zurückdrehen (Commit „Swenja in Elternzeit“).
+ */
 export const schadenmanagerin = {
   name: "Swenja-Elisè Möller",
   role: "Ihre persönliche Schadenmanagerin",
-  phone: "0361 56 53 672",
-  phoneHref: "tel:+493615653672",
-  email: "Swenja.Moeller@hdi.de",
-  emailHref: "mailto:Swenja.Moeller@hdi.de",
+  status: "aktuell in Elternzeit",
 } as const;
 
 
@@ -195,7 +197,7 @@ export const advantages = [
   {
     icon: "Zap",
     title: "Im Schadensfall an Ihrer Seite",
-    text: "Eine feste Schadenmanagerin mit eigener Durchwahl übernimmt Ihren Fall und bleibt dran, bis er geklärt ist.",
+    text: "Eine feste Schadenmanagerin übernimmt Ihren Fall und bleibt dran, bis er geklärt ist. Während ihrer Elternzeit übernimmt Ihr Ansprechpartner im #TeamHaupt.",
   },
   {
     icon: "ShieldCheck",
@@ -303,6 +305,8 @@ export type Member = {
   booking?: string;
   email?: string;
   phone?: string;
+  /** Kurzer Hinweis auf dem Foto, z. B. bei längerer Abwesenheit. */
+  hinweis?: string;
   /**
    * Kein Mensch. Wird auf der Karte deutlich ausgewiesen, damit niemand
    * glaubt, hier einen Menschen zu erreichen – und weil das Portraet
@@ -325,9 +329,8 @@ export const team: Member[] = [
     role: "Schadenmanagerin",
     focus: "Kundenservice",
     photo: "/img/team/swenja-moeller-2026b.jpg",
-    booking: "https://admiral.tim-haupt.de/termin/swenja-elise-moeller",
-    email: "Swenja.Moeller@hdi.de",
-    phone: "0361 56 53 672",
+    // Elternzeit 2027: Terminlink, Durchwahl und E-Mail ruhen bis zur Rückkehr.
+    hinweis: "In Elternzeit",
   },
   {
     name: "Nancy Richter",
@@ -606,7 +609,7 @@ export const faqs = [
   },
   {
     q: "Was passiert, wenn ich einen Schaden habe?",
-    a: "Sie melden sich direkt bei uns – telefonisch oder per E-Mail. Ihre persönliche Schadenmanagerin Swenja übernimmt von dort an und begleitet Sie bis zur Lösung. Kein Callcenter, keine Warteschleife.",
+    a: "Sie melden sich direkt bei uns – telefonisch, per E-Mail oder online. Normalerweise übernimmt Ihre persönliche Schadenmanagerin Swenja; während ihrer Elternzeit begleitet Sie Ihr Ansprechpartner im #TeamHaupt bis zur Lösung. Kein Callcenter, keine Warteschleife.",
   },
   {
     q: "Warum sind Sie auf Kanzleien spezialisiert?",

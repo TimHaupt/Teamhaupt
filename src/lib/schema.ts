@@ -2,7 +2,6 @@ import {
   faqs,
   openingHours,
   provenExpert,
-  schadenmanagerin,
   services,
   site,
   social,
@@ -88,7 +87,7 @@ export function agencySchema() {
       {
         "@type": "ContactPoint",
         contactType: "claims",
-        telephone: schadenmanagerin.phoneHref.replace("tel:", ""),
+        telephone: site.phoneHref.replace("tel:", ""),
         availableLanguage: "German",
       },
     ],

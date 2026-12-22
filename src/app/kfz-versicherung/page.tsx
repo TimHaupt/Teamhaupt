@@ -18,7 +18,7 @@ import {
   graph,
   serviceSchema,
 } from "@/lib/schema";
-import { schadenMelden, schadenmanagerin, site } from "@/lib/site";
+import { schadenMelden, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Kfz-Versicherung in Erfurt",
@@ -399,8 +399,9 @@ export default function KfzVersicherungPage() {
               Im Schadenfall eine feste Ansprechpartnerin.
             </h2>
             <p className="mt-5 max-w-[36rem] text-[15.5px] leading-[1.75] text-muted-foreground">
-              Bei uns kümmert sich eine Schadenmanagerin mit eigener Durchwahl
-              um Ihren Fall – so lange, bis alles geklärt ist. Melden können
+              Bei uns kümmert sich eine feste Schadenmanagerin um Ihren Fall –
+              so lange, bis alles geklärt ist. Während ihrer Elternzeit
+              übernimmt das Ihr Ansprechpartner im #TeamHaupt. Melden können
               Sie den Schaden rund um die Uhr online.
             </p>
           </div>
@@ -416,11 +417,11 @@ export default function KfzVersicherungPage() {
               />
             </a>
             <a
-              href={schadenmanagerin.phoneHref}
+              href={site.phoneHref}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-6 py-3.5 text-[14px] font-medium text-foreground tabular-nums transition-colors hover:border-brand"
             >
               <Phone className="h-4 w-4" strokeWidth={1.8} />
-              {schadenmanagerin.phone}
+              {site.phone}
             </a>
           </div>
         </div>

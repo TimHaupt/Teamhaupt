@@ -157,7 +157,7 @@ export default function KontaktPage() {
         tone="dark"
         eyebrow="Im Schadensfall"
         title="Schaden online melden"
-        lead={`Rund um die Uhr, ohne Anmeldung. ${schadenmanagerin.name} übernimmt Ihren Fall und bleibt Ihre Ansprechpartnerin, bis er geklärt ist.`}
+        lead={`Rund um die Uhr, ohne Anmeldung. Unsere Schadenmanagerin ${schadenmanagerin.name} ist ${schadenmanagerin.status} – bis zu ihrer Rückkehr übernimmt Ihr Ansprechpartner im #TeamHaupt Ihren Fall.`}
       >
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <ul>
@@ -185,18 +185,21 @@ export default function KontaktPage() {
               {schadenmanagerin.name}
             </p>
             <p className="mt-1 text-[14px] text-white/50">
-              {schadenmanagerin.role}
+              {schadenmanagerin.role} · {schadenmanagerin.status}
+            </p>
+            <p className="mt-4 text-[14px] leading-relaxed text-white/60">
+              Bis zu ihrer Rückkehr erreichen Sie uns über die Zentrale.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={schadenmanagerin.phoneHref}
+                href={site.phoneHref}
                 className="inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-[14px] font-medium text-brand-ink tabular-nums transition-colors hover:bg-white/90"
               >
                 <Phone className="h-4 w-4" strokeWidth={1.8} />
-                {schadenmanagerin.phone}
+                {site.phone}
               </a>
               <a
-                href={schadenmanagerin.emailHref}
+                href={site.emailHref}
                 className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3.5 text-[14px] font-medium text-white transition-colors hover:border-white/60"
               >
                 <Mail className="h-4 w-4" strokeWidth={1.8} />
