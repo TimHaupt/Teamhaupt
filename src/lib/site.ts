@@ -372,13 +372,6 @@ export const team: Member[] = [
     phone: "0361 56 53 674",
   },
   {
-    name: "Philip Schmidt",
-    role: "Kundenberater",
-    focus: "Privatversicherungen",
-    photo: "/img/team/philip-schmidt.jpg",
-    phone: "0361 56 53 663",
-  },
-  {
     name: "Mira",
     role: "Digitale KI-Assistentin",
     focus: "Beantwortet Standardfragen rund um die Uhr",
