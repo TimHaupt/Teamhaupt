@@ -12,6 +12,19 @@ import {
   serviceSchema,
 } from "@/lib/schema";
 import { kanzleiBausteine, bookingUrl, site } from "@/lib/site";
+import {
+  altfehlerFrage,
+  BEITRAG_FAZIT,
+  beitragsFaktoren,
+  HAFTPFLICHT_STAND,
+  haftpflichtFaqs,
+  haftpflichtQuellen,
+  mindestsummeFrage,
+  PFLICHTSUMME_HINWEIS,
+  PFLICHTSUMME_KURZ,
+  pflichtsummen,
+  wechselSchritte,
+} from "./haftpflicht";
 
 export const metadata: Metadata = pageMetadata({
   title: "Versicherung für Steuerberater & Rechtsanwälte in Erfurt",
@@ -74,10 +87,6 @@ const kanzleiFaqs = [
     q: "Wir haben doch schon eine Berufshaftpflicht – lohnt sich ein Wechsel überhaupt?",
     a: "Als Kanzlei sind Sie ohnehin versichert – die Frage ist, ob Deckungssummen und Bedingungen noch zu Ihrer heutigen Kanzlei passen. Genau das prüfen wir im Kanzlei-Check: kostenlos, unverbindlich und auf Basis Ihres bestehenden Vertrags.",
   },
-  {
-    q: "Entsteht beim Wechsel eine Lücke im Versicherungsschutz?",
-    a: "Nein. Der neue Vertrag wird so gelegt, dass er nahtlos an den bestehenden anschließt – wir stimmen den Übergang ab, bevor irgendetwas gekündigt wird.",
-  },
 ];
 
 export default function KanzleienPage() {
@@ -96,7 +105,7 @@ export default function KanzleienPage() {
             path: "/kanzleien",
             audience: "Steuerberater, Rechtsanwälte, Kanzleien",
           }),
-          faqListSchema(kanzleiFaqs),
+          faqListSchema([...haftpflichtFaqs, ...kanzleiFaqs]),
         )}
       />
 
@@ -169,6 +178,118 @@ export default function KanzleienPage() {
               )}
             </div>
           ))}
+        </div>
+      </Section>
+
+      {/* Berufshaftpflicht: Pflichtsummen, Beitrag, Wechsel */}
+      <Section
+        id="berufshaftpflicht"
+        className="scroll-mt-16"
+        tone="paper"
+        eyebrow="Berufshaftpflicht"
+        title="Wie hoch muss die Berufshaftpflicht einer Kanzlei sein?"
+        lead={PFLICHTSUMME_KURZ}
+      >
+        <div className="mt-10 overflow-hidden rounded-lg border border-border bg-background">
+          <table className="w-full table-fixed text-left text-[13px] leading-snug sm:text-[14.5px]">
+            <caption className="sr-only">
+              Gesetzliche Mindestversicherungssummen je Versicherungsfall
+            </caption>
+            <thead>
+              <tr className="border-b border-border align-bottom">
+                <th scope="col" className="w-[38%] px-3 py-3.5 font-medium text-foreground sm:px-5">
+                  Mindestsumme je Fall
+                </th>
+                <th scope="col" className="px-3 py-3.5 font-medium text-foreground sm:px-5">
+                  Rechtsanwälte
+                </th>
+                <th scope="col" className="px-3 py-3.5 font-medium text-foreground sm:px-5">
+                  Steuerberater
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {pflichtsummen.map((p) => (
+                <tr key={p.fall} className="align-top">
+                  <th
+                    scope="row"
+                    lang="de"
+                    className="hyphens-auto px-3 py-3.5 font-normal text-muted-foreground sm:px-5"
+                  >
+                    {p.fall}
+                  </th>
+                  <td className="px-3 py-3.5 text-foreground tabular-nums sm:px-5">{p.anwalt}</td>
+                  <td className="px-3 py-3.5 text-foreground tabular-nums sm:px-5">{p.steuer}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-5 max-w-[52rem] text-[14.5px] leading-[1.7] text-muted-foreground">
+          {PFLICHTSUMME_HINWEIS}
+        </p>
+        <p className="mt-3 max-w-[52rem] text-[13px] leading-[1.7] text-muted-foreground">
+          Stand: {HAFTPFLICHT_STAND}. Quellen:{" "}
+          {haftpflichtQuellen.map((q, i) => (
+            <span key={q.url}>
+              {i > 0 && ", "}
+              <a
+                href={q.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap text-brand-text underline underline-offset-4"
+              >
+                {q.name}
+              </a>
+            </span>
+          ))}
+          . Allgemeine Information, keine Rechtsberatung.
+        </p>
+
+        <div className="mt-14 grid gap-x-14 gap-y-10 lg:grid-cols-2">
+          <div className="border-t border-border pt-6">
+            <h3 className="text-[18px] font-medium text-foreground">{mindestsummeFrage.q}</h3>
+            <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">
+              {mindestsummeFrage.a}
+            </p>
+          </div>
+          <div className="border-t border-border pt-6">
+            <h3 className="text-[18px] font-medium text-foreground">{altfehlerFrage.q}</h3>
+            <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">
+              {altfehlerFrage.a}
+            </p>
+          </div>
+          <div className="border-t border-border pt-6">
+            <h3 className="text-[18px] font-medium text-foreground">Wovon hängt der Beitrag zur Berufshaftpflicht einer Kanzlei ab?</h3>
+            <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">
+              Vor allem von diesen Punkten:
+            </p>
+            <ul className="mt-3 space-y-2">
+              {beitragsFaktoren.map((p) => (
+                <li key={p} className="flex items-start gap-2.5 text-[15px] leading-snug text-foreground/85">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" strokeWidth={2} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[15px] leading-[1.75] text-muted-foreground">{BEITRAG_FAZIT}</p>
+          </div>
+          <div className="border-t border-border pt-6">
+            <h3 className="text-[18px] font-medium text-foreground">Wie läuft ein Wechsel der Berufshaftpflicht ab?</h3>
+            <ol className="mt-4 space-y-5">
+              {wechselSchritte.map((s, i) => (
+                <li key={s.title} className="flex gap-4">
+                  <span className="display text-[20px] leading-tight text-brand-text tabular-nums">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-[15px] font-medium text-foreground">{s.title}</p>
+                    <p className="mt-1 text-[15px] leading-[1.7] text-muted-foreground">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Section>
 

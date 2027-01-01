@@ -1,3 +1,4 @@
+import { haftpflichtFaqs, haftpflichtQuellen } from "@/app/kanzleien/haftpflicht";
 import {
   faqs,
   openingHours,
@@ -88,6 +89,13 @@ export function GET() {
     "- Auszahlung ab 65 (spätestens 70), als Rente oder Auszahlplan bis mindestens 85.",
     `- Angebot der Agentur: Ampega-Depot (Online-Abschluss${AMPEGA_ONLINE ? "" : " in Vorbereitung"}), HDI mit 100 % Garantie, HDI ohne Garantie; kostenloser Riester-Check.`,
     ...QUELLEN.map((q) => `- Quelle: ${q.name} – ${q.url}`),
+    "",
+    "## Berufshaftpflicht für Kanzleien",
+    "",
+    `Ausführlich: ${BASE}/kanzleien#berufshaftpflicht`,
+    "",
+    ...haftpflichtFaqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    ...haftpflichtQuellen.map((q) => `- Quelle: ${q.name} – ${q.url}`),
     "",
     "## Häufige Fragen",
     "",
