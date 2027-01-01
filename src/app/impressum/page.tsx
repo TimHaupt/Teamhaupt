@@ -107,7 +107,7 @@ export default function ImpressumPage() {
 
           <Block title="Gemeinsame Stelle nach § 11a Abs. 1 GewO">
             <p>
-              Deutscher Industrie- und Handelskammertag (DIHK) e.V.
+              DIHK | Deutsche Industrie- und Handelskammer
               <br />
               Breite Str. 29, 10178 Berlin
               <br />
@@ -132,7 +132,7 @@ export default function ImpressumPage() {
                 Versicherungen und Immobiliardarlehen:
               </span>
               <br />
-              Versicherungsombudsmann e.V., Kronenstraße 13, 10117 Berlin
+              Versicherungsombudsmann e.V., Leipziger Straße 121, 10117 Berlin
               <br />
               <a
                 href="https://www.versicherungsombudsmann.de"
@@ -148,8 +148,8 @@ export default function ImpressumPage() {
                 Private Kranken- und Pflegeversicherung:
               </span>
               <br />
-              Ombudsmann Private Kranken- und Pflegeversicherung, Kronenstraße
-              13, 10117 Berlin
+              Ombudsmann Private Kranken- und Pflegeversicherung, Postfach
+              06 02 22, 10052 Berlin
               <br />
               <a
                 href="https://www.pkv-ombudsmann.de"

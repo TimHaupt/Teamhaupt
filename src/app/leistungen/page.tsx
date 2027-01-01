@@ -28,7 +28,8 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Leistungen",
+  title: "Versicherungen für Privat & Firmen in Erfurt | HDI",
+  absoluteTitle: true,
   description:
     "Privatschutz, Firmenschutz, Vorsorge, Kfz, Gesundheit und die Komplettabsicherung für Kanzleien – die Leistungen der HDI Generalvertretung Tim Haupt in Erfurt.",
   path: "/leistungen",

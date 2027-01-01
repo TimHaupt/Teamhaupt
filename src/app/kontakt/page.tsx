@@ -26,7 +26,8 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Kontakt",
+  title: "HDI Erfurt: Kontakt, Termin & Schaden | Tim Haupt",
+  absoluteTitle: true,
   description:
     "HDI Generalvertretung Tim Haupt, Johannesstr. 62–64, 99084 Erfurt. Telefon 0361 56 53 660. Termin direkt online buchen oder Schaden melden.",
   path: "/kontakt",

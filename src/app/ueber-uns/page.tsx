@@ -18,7 +18,8 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Über uns",
+  title: "HDI Team in Erfurt: Ihre Ansprechpartner | Tim Haupt",
+  absoluteTitle: true,
   description: `${teamSize} Köpfe mit IHK-Ausbildung in Erfurt: Das Team der HDI Generalvertretung Tim Haupt, unsere Haltung und wie wir arbeiten.`,
   path: "/ueber-uns",
 });

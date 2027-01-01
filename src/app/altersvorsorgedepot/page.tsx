@@ -16,6 +16,7 @@ import {
   EINZAHLUNG_MAX,
   MINDESTBEITRAG,
   QUELLEN,
+  AMPEGA_ONLINE,
   STAND,
   STAND_ISO,
   STAND_LANG,
@@ -46,18 +47,13 @@ export const metadata: Metadata = pageMetadata({
  * Förderzahlen kommen ausschließlich aus ./foerderung.ts.
  *
  * Angebote der Agentur (Tim, 04.12.2026): drei Wege – Ampega mit
- * Online-Abschlussstrecke, HDI mit 100 % Garantie, HDI ohne Garantie (0 %).
+ * Online-Abschlussstrecke (Link: AMPEGA_ONLINE in ./foerderung.ts), HDI mit
+ * 100 % Garantie, HDI ohne Garantie (0 %).
  * Produktnamen und Kosten nennt die Seite bewusst nicht, solange sie nicht
  * aus HDI-Unterlagen bestätigt sind.
  */
 const FUNNEL: string | null =
   "https://admiral.tim-haupt.de/f/altersvorsorgedepot-2027?utm_source=website&utm_medium=avd-seite&utm_campaign=altersvorsorgedepot";
-
-/**
- * Online-Abschlussstrecke von Ampega. Solange null, führt der Button der
- * Ampega-Karte zum Termin statt ins Leere.
- */
-const AMPEGA_ONLINE: string | null = null;
 
 /** Vorsorge-Schwerpunkt laut team in site.ts. */
 const berater = [member("Lisa Lübke"), member("Frederic Loll")];
@@ -139,14 +135,20 @@ type Weg = {
 
 const wege: Weg[] = [
   {
-    tag: "Online abschließen",
+    tag: AMPEGA_ONLINE ? "Online abschließen" : "Online · in Vorbereitung",
     title: "Ampega-Depot",
     kennzahl: "Online",
-    kennzahlText: "in wenigen Minuten selbst abgeschlossen",
+    kennzahlText: AMPEGA_ONLINE
+      ? "in wenigen Minuten selbst abgeschlossen"
+      : "Abschlussstrecke ist in Vorbereitung",
     punkte: [
-      "Abschlussstrecke am Handy oder Rechner",
+      AMPEGA_ONLINE
+        ? "Abschlussstrecke am Handy oder Rechner"
+        : "Künftig selbst abschließen, am Handy oder Rechner",
       "Ampega ist die Fondsgesellschaft der Talanx-Gruppe, zu der auch HDI gehört",
-      "Fragen nach dem Abschluss? Wir sind trotzdem für Sie da",
+      AMPEGA_ONLINE
+        ? "Fragen nach dem Abschluss? Wir sind trotzdem für Sie da"
+        : "Fragen vorab? Wir sind für Sie da",
     ],
     fuer: "Für alle, die schon wissen, was sie wollen.",
     cta: AMPEGA_ONLINE
@@ -258,7 +260,7 @@ const eckdaten = [
   { thema: "Auszahlung", wert: "Ab 65, spätestens mit 70 – lebenslange Rente oder Auszahlplan bis mindestens 85, bis 30 % auf einmal" },
   { thema: "Steuern", wert: "Beiträge steuerlich begünstigt, Auszahlungen werden versteuert" },
   { thema: "Anbieterwechsel", wert: "Nach 5 Jahren kostenfrei, neuer Anbieter höchstens 150 €" },
-  { thema: "Riester", wert: "Bestehende Verträge laufen weiter, Neuabschluss nur bis 31. Dezember 2026" },
+  { thema: "Riester", wert: "Bestehende Verträge laufen weiter, Neuabschluss seit 1. Januar 2027 nicht mehr möglich" },
 ];
 
 const faqs = [
@@ -268,7 +270,7 @@ const faqs = [
   },
   {
     q: "Ab wann gibt es das Altersvorsorgedepot?",
-    a: "Das Gesetz ist beschlossen und in Kraft, die neuen geförderten Verträge gibt es ab dem 1. Januar 2027. Neue Riester-Verträge lassen sich nur noch bis zum 31. Dezember 2026 abschließen. Ein staatlich organisiertes Standarddepot ist gesetzlich vorgesehen, startet laut Bundesfinanzministerium aber erst nach dem 1. Januar 2027.",
+    a: "Das Gesetz ist beschlossen und in Kraft, seit dem 1. Januar 2027 dürfen Anbieter die neuen geförderten Verträge anbieten. Neue Riester-Verträge lassen sich seitdem nicht mehr abschließen, bestehende laufen weiter. Ein staatlich organisiertes Standarddepot ist gesetzlich vorgesehen, ist laut Bundesfinanzministerium aber noch nicht erhältlich.",
   },
   {
     q: "Wie viel Zulage bekomme ich?",
@@ -304,7 +306,9 @@ const faqs = [
   },
   {
     q: "Kann ich auch ohne Termin abschließen?",
-    a: "Ja. Über Ampega schließen Sie das Altersvorsorgedepot online selbst ab, in wenigen Minuten. Die HDI-Varianten mit und ohne Garantie schließen wir mit Ihnen im Gespräch ab – im Büro, per Video oder am Telefon.",
+    a: AMPEGA_ONLINE
+      ? "Ja. Über Ampega schließen Sie das Altersvorsorgedepot online selbst ab, in wenigen Minuten. Die HDI-Varianten mit und ohne Garantie schließen wir mit Ihnen im Gespräch ab – im Büro, per Video oder am Telefon."
+      : "Noch nicht. Der Online-Abschluss über Ampega ist in Vorbereitung. Bis dahin besprechen wir alles mit Ihnen persönlich – im Büro, per Video oder am Telefon.",
   },
   {
     q: "Wie wird ausgezahlt?",
@@ -392,9 +396,10 @@ export default function AltersvorsorgedepotPage() {
             </h1>
             <p className="mt-7 max-w-[34rem] text-[17px] leading-[1.75] text-white/65">
               Das neue Altersvorsorgedepot löst die Riester-Rente ab: bis zu{" "}
-              {euro(MAX_GRUNDZULAGE)} Zulage im Jahr und mehr für jedes Kind.
-              Bei uns online abgeschlossen oder mit Beratung – mit 100 %
-              Garantie oder voller Renditechance.
+              {euro(MAX_GRUNDZULAGE)} Zulage im Jahr und mehr für jedes Kind.{" "}
+              {AMPEGA_ONLINE
+                ? "Bei uns online abgeschlossen oder mit Beratung – mit 100 % Garantie oder voller Renditechance."
+                : "Mit persönlicher Beratung in Erfurt – mit 100 % Garantie oder voller Renditechance."}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <TerminButton hell />
@@ -632,7 +637,7 @@ export default function AltersvorsorgedepotPage() {
         tone="paper"
         eyebrow="Drei Wege bei uns"
         title="Online, mit Sicherheit oder mit voller Chance"
-        lead="Sie schließen selbst online ab oder lassen sich beraten – mit voller Garantie oder ganz ohne. Welcher Weg passt, hängt von Ihrem Alter, Ihrer Nervenstärke und Ihrem Ziel ab."
+        lead={`${AMPEGA_ONLINE ? "Sie schließen selbst online ab oder lassen sich beraten" : "Mit Beratung oder, sobald verfügbar, selbst online"} – mit voller Garantie oder ganz ohne. Welcher Weg passt, hängt von Ihrem Alter, Ihrer Nervenstärke und Ihrem Ziel ab.`}
       >
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {wege.map((w) => (
@@ -736,7 +741,7 @@ export default function AltersvorsorgedepotPage() {
       <Section
         eyebrow="So läuft's"
         title="Vom Förder-Check zur fertigen Vorsorge"
-        lead="Online abschließen geht bei uns auch. Was keine Abschlussstrecke kann: Ihre ganze Situation ansehen und Jahr für Jahr dranbleiben."
+        lead={`${AMPEGA_ONLINE ? "Online abschließen geht bei uns auch. " : ""}Was keine Abschlussstrecke kann: Ihre ganze Situation ansehen und Jahr für Jahr dranbleiben.`}
       >
         <div className="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-3">
           {ablauf.map((a) => (

@@ -9,6 +9,7 @@ import {
   team,
 } from "@/lib/site";
 import {
+  AMPEGA_ONLINE,
   EINZAHLUNG_MAX,
   FOERDERHOECHSTBEITRAG,
   KINDERZULAGE,
@@ -85,7 +86,7 @@ export function GET() {
     `- Gefördert ab ${euro(MINDESTBEITRAG)} im Jahr, einzahlbar bis ${euro(EINZAHLUNG_MAX)}.`,
     "- Neu förderberechtigt: Selbstständige und Pflichtmitglieder berufsständischer Versorgungswerke.",
     "- Auszahlung ab 65 (spätestens 70), als Rente oder Auszahlplan bis mindestens 85.",
-    "- Angebot der Agentur: Ampega-Depot mit Online-Abschluss, HDI mit 100 % Garantie, HDI ohne Garantie; kostenloser Riester-Check.",
+    `- Angebot der Agentur: Ampega-Depot (Online-Abschluss${AMPEGA_ONLINE ? "" : " in Vorbereitung"}), HDI mit 100 % Garantie, HDI ohne Garantie; kostenloser Riester-Check.`,
     ...QUELLEN.map((q) => `- Quelle: ${q.name} – ${q.url}`),
     "",
     "## Häufige Fragen",

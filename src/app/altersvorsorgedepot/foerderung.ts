@@ -7,15 +7,22 @@
  * der BMF-FAQ "Reform der privaten Altersvorsorge", Stand 25.11.2026:
  * https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html
  *
- * Offen (Stand 12/2026): Kosten- und Informationsverordnung nur als Entwurf,
+ * Offen (Stand 01/2027): Kosten- und Informationsverordnung nur als Entwurf,
  * öffentliches Standarddepot noch nicht gestartet. Danach FAQ in page.tsx
  * prüfen.
  */
 
-export const STAND = "Dezember 2026";
+export const STAND = "Januar 2027";
 /** Letzte fachliche Prüfung der Seite – für Byline und strukturierte Daten. */
-export const STAND_ISO = "2026-12-04";
-export const STAND_LANG = "4. Dezember 2026";
+export const STAND_ISO = "2027-01-01";
+export const STAND_LANG = "1. Januar 2027";
+
+/**
+ * Online-Abschlussstrecke von Ampega. Solange null, kündigen Seite und
+ * llms.txt den Online-Abschluss nur als „in Vorbereitung“ an und der Button
+ * führt zum Termin. Link hier eintragen – alle Texte stellen sich um.
+ */
+export const AMPEGA_ONLINE: string | null = null;
 
 /** Belege, auf der Seite verlinkt und in den strukturierten Daten als citation. */
 export const QUELLEN = [
