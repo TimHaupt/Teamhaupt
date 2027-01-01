@@ -28,6 +28,7 @@ const ROUTES = [
   "/heilberufe",
   "/cybersecurity",
   "/kfz-versicherung",
+  "/altersvorsorgedepot",
   "/ueber-uns",
   "/kontakt",
   "/impressum",
@@ -81,13 +82,15 @@ async function fetchPage(url) {
  * gelten Fehlercodes als Abwehr statt als toter Link – sonst wuerde der
  * Bericht jeden Monat denselben Fehlalarm tragen. Wenn hier ein Profil
  * wirklich verschwindet, faellt es nicht auf: einmal im Jahr von Hand
- * anklicken.
+ * anklicken. Das Bundesgesetzblatt (recht.bund.de) weist Skripte ebenso ab,
+ * im Browser geprueft am 01.01.2027.
  */
 const BOT_ABWEHR_HOSTS = [
   "linkedin.com",
   "facebook.com",
   "instagram.com",
   "xing.com",
+  "recht.bund.de",
 ];
 
 const istBotAbwehr = (url, status) =>

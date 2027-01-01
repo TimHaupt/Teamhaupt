@@ -98,6 +98,13 @@ const nextConfig: NextConfig = {
       { source: "/tag/:slug*", destination: "/", permanent: true },
       { source: "/author/:slug*", destination: "/", permanent: true },
       { source: "/feed/:slug*", destination: "/", permanent: true },
+      // Kommentar-Feed und alte Sitemap, liefen im 12/2026 auf 404.
+      { source: "/comments/feed", destination: "/", permanent: true },
+      {
+        source: "/wp-sitemap.xml",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
     ];
   },
 };
